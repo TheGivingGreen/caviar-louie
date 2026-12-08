@@ -683,7 +683,7 @@
     .shop-section .container { padding: 0 32px; }
     .tin-grid { display: flex; flex-wrap: wrap; justify-content: center; }
     .tin-card { flex: 0 0 calc((100% - 24px) / 2); }
-    .dp-grid { grid-template-columns: repeat(3, 1fr); }
+    .dp-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .dp-cell { border-bottom: none; border-right: 1px solid var(--cl-gold-border); }
     .dp-cell:last-child { border-right: none; }
     .byo-slot { min-height: 180px; }

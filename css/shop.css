@@ -585,7 +585,7 @@
 
   /* Kits */
   .kits-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
-  .kit-photo { border: 1px solid var(--cl-gold-border); overflow: hidden; aspect-ratio: 1 / 1; }
+  .kit-photo { border: 1px solid var(--cl-gold-border); overflow: hidden; aspect-ratio: 4 / 5; }
   .kit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .kit-card { border: 1px solid var(--cl-navy-border); padding: 32px 24px; }
   .kit-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; line-height: 1.2; color: var(--cl-text-navy); margin-bottom: 8px; }

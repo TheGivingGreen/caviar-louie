@@ -157,7 +157,7 @@
     if (!grid) return;
     grid.innerHTML = CFG.tins.map(function (t) {
       return '<article class="tin-card reveal" data-tin="' + esc(t.id) + '">' +
-        '<div class="tin-photo"><img src="' + esc(t.image) + '" alt="' + esc(t.name) + ' tin, ' + esc(t.size) + '" loading="lazy" width="592" height="592"></div>' +
+        '<div class="tin-photo"><img src="' + esc(t.image) + '" alt="' + esc(t.name) + ' tin, ' + esc(t.size) + '" loading="lazy" width="720" height="720"></div>' +
         '<div class="tin-body">' +
           '<h3 class="tin-name">' + esc(t.name) + '</h3>' +
           '<p class="tin-size">' + esc(t.size) + '</p>' +
@@ -199,7 +199,7 @@
         '<img src="' + esc(t.image) + '" alt="" loading="lazy" width="52" height="52">' +
         '<div><p class="byo-option-name">' + esc(t.name) + '</p>' +
         '<p class="byo-option-meta">' + esc(t.size) + '<span class="sep">&middot;</span>' + money(t.price) + '</p></div>' +
-        '<button type="button" class="byo-add' + (on ? ' is-on' : '') + '" data-kit-toggle="' + esc(t.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(t.name) + (on ? ' from' : ' to') + ' your kit">' + (on ? 'Added' : 'Add') + '</button>' +
+        '<button type="button" class="byo-add' + (on ? ' is-on' : '') + '" data-kit-toggle="' + esc(t.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(t.name) + (on ? ' from' : ' to') + ' your kit">' + (on ? 'Selected' : 'Select') + '</button>' +
       '</li>';
     }).join('');
 

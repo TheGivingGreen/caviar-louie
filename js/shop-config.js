@@ -86,9 +86,8 @@ window.CL_SHOP_CONFIG = {
     essentialsVariantId: null,
     image: 'images/kit-spread.webp',
     includes: [
-      'Waxed canvas bag with the Caviar Louie EST. 2025 patch',
-      'Insulated cooler with the Caviar Louie logo',
-      'Spoons',
+      'Waxed insulated cooler with Caviar Louie logo',
+      'Mother of pearl spoon',
       'Torres Selecta chips',
       '5 oz crème fraîche',
       'Caviar opener'

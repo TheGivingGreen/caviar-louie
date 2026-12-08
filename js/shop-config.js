@@ -118,8 +118,6 @@ window.CL_SHOP_CONFIG = {
     email: 'hello@caviarlouie.com',
     /* Confirmed by Sofia and Sloane (Google Voice number) on Dec 8, 2026. */
     phone: '(314) 325-6038',
-       phoneHref: 'tel:+13143256038' */
-    phone: '(314) 325-6038',
     phoneHref: 'tel:+13143256038'
   },
 

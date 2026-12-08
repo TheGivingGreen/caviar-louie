@@ -7,7 +7,7 @@ window.CL_SHOP_CONFIG = {
 
   /* Shopify store on the shop subdomain. Cart permalink:
      https://shop.caviarlouie.com/cart/VARIANTID:QTY,VARIANTID:QTY */
-  storeUrl: 'https://shop.caviarlouie.com',
+  storeUrl: 'https://in0twz-we.myshopify.com',
 
   /* Optional discount code. null = none. Example: 'WELCOME10' */
   discountCode: null,
@@ -27,7 +27,7 @@ window.CL_SHOP_CONFIG = {
       note: 'Decadent & oceanic',
       description: 'These large, semi-soft golden pearls carry a luminous, honeyed tone. The flavor is rich and decadent with a brinier finish and deep savory depth.',
       image: 'images/tin-golden-osetra.webp',
-      variantId: null
+      variantId: '49112007245995'
     },
     {
       id: 'classic-osetra',
@@ -37,7 +37,7 @@ window.CL_SHOP_CONFIG = {
       note: 'Velvety & rich',
       description: 'This large pearl has a semi-firm texture and a decadent, almost meaty flavor. It is known for its luxurious, buttery mouthfeel, and it is best enjoyed on a blini.',
       image: 'images/tin-classic-osetra.webp',
-      variantId: null
+      variantId: '49112011374763'
     },
     {
       id: 'kaluga-hybrid',
@@ -47,7 +47,7 @@ window.CL_SHOP_CONFIG = {
       note: 'Umami & refined',
       description: 'These robust pearls are bronze to chocolate brown, with a firmer texture and a noticeable pop. The flavor is gorgeously earthy, with deep umami and a clean, long finish.',
       image: 'images/tin-kaluga-hybrid.webp',
-      variantId: null
+      variantId: '49112012030123'
     },
     {
       id: 'siberian-sturgeon',
@@ -57,7 +57,7 @@ window.CL_SHOP_CONFIG = {
       note: 'Nutty & cheesy',
       description: 'This medium-sized black pearl has a soft texture and is pleasantly nutty and briny, with a noticeably clean finish and tasting notes of parmesan cheese.',
       image: 'images/tin-siberian-sturgeon.webp',
-      variantId: null
+      variantId: '49112013373611'
     },
     {
       id: 'california-white-sturgeon',
@@ -67,7 +67,7 @@ window.CL_SHOP_CONFIG = {
       note: 'Bold & buttery',
       description: 'This semi-soft, medium pearl has a beautiful depth of flavor. The tasting notes start earthy on the palate and finish with a satisfying, silky butteriness.',
       image: 'images/tin-california-white-sturgeon.webp',
-      variantId: null
+      variantId: '49112014717099'
     }
   ],
 
@@ -83,7 +83,7 @@ window.CL_SHOP_CONFIG = {
     min: 3,
     max: 5,
     essentialsPrice: 40,
-    essentialsVariantId: null,
+    essentialsVariantId: '49112014880939',
     image: 'images/kit-spread.webp',
     includes: [
       'Waxed insulated cooler with Caviar Louie logo',

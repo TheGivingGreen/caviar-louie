@@ -567,6 +567,18 @@
     .page-form { padding: 72px 24px; }
     .footer-inner { padding: 0 24px; }
   }
+/* CL-NAV-PATCH */
+  /* Nav: five links, the CTA on two lines, hamburger below 1100px */
+  .nav-inner { max-width: 1240px; grid-template-columns: auto 1fr auto; gap: clamp(16px, 2vw, 28px); }
+  .nav-links { gap: clamp(20px, 2.6vw, 44px); white-space: nowrap; }
+  #site-nav .nav-cta { width: 176px; padding: 12px 20px; line-height: 1.5; text-align: center; }
+  @media (max-width: 1100px) {
+    .nav-inner { grid-template-columns: 1fr auto; padding: 0 24px; }
+    .nav-links, #site-nav .nav-cta { display: none; }
+    .nav-hamburger { display: inline-flex; align-items: center; justify-content: center; justify-self: end; }
+  }
+  @media (max-width: 640px) { .nav-inner { padding: 0 20px; } }
+  @media (min-width: 1101px) { .nav-mobile { display: none !important; } }
 </style>
 </head>
 <body>
@@ -581,6 +593,7 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#how-it-works">How It Works</a></li>
       <li><a href="index.html#events">Events</a></li>
+      <li><a href='/shop.html'>Shop</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
     <a href="index.html#events" class="btn-primary nav-cta">Reserve Your Experience</a>
@@ -592,6 +605,7 @@
     <a href="index.html#about">About</a>
     <a href="index.html#how-it-works">How It Works</a>
     <a href="index.html#events">Events</a>
+    <a href='/shop.html'>Shop</a>
     <a href="index.html#contact">Contact</a>
     <a href="index.html#events" class="btn-primary" style="justify-content: center; margin-top: 8px;">Reserve Your Experience</a>
   </div>

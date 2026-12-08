@@ -116,12 +116,11 @@ window.CL_SHOP_CONFIG = {
 
   contact: {
     email: 'hello@caviarlouie.com',
-    /* The number below had no source in the handoff, the client brief or the live site, so it is
-       switched off. Restore both lines only after Sofia and Sloane confirm they want it public.
-       phone: '(314) 325-6038',
+    /* Confirmed by Sofia and Sloane (Google Voice number) on Dec 8, 2026. */
+    phone: '(314) 325-6038',
        phoneHref: 'tel:+13143256038' */
-    phone: null,
-    phoneHref: null
+    phone: '(314) 325-6038',
+    phoneHref: 'tel:+13143256038'
   },
 
   storageKey: 'caviarLouieBag'

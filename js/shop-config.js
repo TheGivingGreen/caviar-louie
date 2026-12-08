@@ -109,7 +109,7 @@ window.CL_SHOP_CONFIG = {
       }
     ],
     timing: 'Delivered within 24 hours. Need it sooner? Message us.',
-    daytime: 'Daytime delivery only.',
+    daytime: 'Daytime delivery only. $100 minimum order for delivery.',
     tipping: 'You can add a tip at checkout.',
     outside: 'Outside these areas? Message us at'
   },

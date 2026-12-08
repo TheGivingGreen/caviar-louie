@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · Caviar Louie · St. Louis Caviar Bar</title>
+<meta name="description" content="Shop Caviar Louie caviar tins, 1 oz each. Pick your favorite or take home a full kit. Free pickup and local delivery in the St. Louis area.">
+<!-- LAUNCH: delete the next line (noindex) when the shop goes live, or Google will never list the page. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Shop · Caviar Louie · St. Louis Caviar Bar">
+<meta property="og:description" content="Caviar Louie caviar tins, 1 oz each. Pick a favorite or take home a full kit. Free pickup and local delivery in St. Louis.">
+<meta property="og:url" content="https://caviarlouie.com/shop.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shop · Caviar Louie · St. Louis Caviar Bar">
+<meta name="twitter:description" content="Caviar tins, 1 oz each. Free pickup and local delivery in St. Louis.">
+<link rel="icon" href="images/crest.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.className += ' reveal-ready';</script>
+<link rel="stylesheet" href="css/shop.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<!-- NAV (matches the occasion pages, plus Shop and a bag button) -->
+<nav id="site-nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class='nav-brand' href='/'>
+      <span class="site-wordmark">Caviar Louie</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href='/#about'>About</a></li>
+      <li><a href='/#how-it-works'>How It Works</a></li>
+      <li><a href='/#events'>Events</a></li>
+      <li><a href='/shop.html' aria-current="page">Shop</a></li>
+      <li><a href='/#contact'>Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class='btn-primary nav-cta' href='/#events'>Reserve Your Experience</a>
+      <button type="button" class="nav-bag" data-bag-open aria-label="Open bag" aria-controls="bag-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" hidden>0</span>
+      </button>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href='/#about'>About</a>
+    <a href='/#how-it-works'>How It Works</a>
+    <a href='/#events'>Events</a>
+    <a href='/shop.html' aria-current="page">Shop</a>
+    <a href='/#contact'>Contact</a>
+    <a class='btn-primary' href='/#events' style='justify-content: center; margin-top: 8px;'>Reserve Your Experience</a>
+  </div>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<header class="page-hero shop-hero">
+  <div class="page-hero-pearl pearl-texture"></div>
+  <div class="hero-rings" aria-hidden="true">
+    <div class="ring ring-xl"></div>
+    <div class="ring ring-lg"></div>
+    <div class="ring ring-md"></div>
+    <div class="ring ring-sm"></div>
+  </div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow reveal">Caviar Louie Shop</p>
+    <h1 class="page-hero-title reveal reveal-d1">Really Good Caviar, <em>for Your Table.</em></h1>
+    <p class="page-hero-subhead reveal reveal-d2">Five 1 oz tins. Take a favorite, or take the full kit home.</p>
+    <div class="page-hero-rule reveal reveal-d3"></div>
+    <div class="shop-hero-actions reveal reveal-d4">
+      <a href="#tins" class="btn-primary">Meet the Tins</a>
+      <a href="#kits" class="btn-ghost">See the Kits</a>
+    </div>
+  </div>
+</header>
+
+<!-- SINGLE TINS -->
+<section class="shop-section dark" id="tins">
+  <div class="pearl-bg pearl-texture"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Tins</p>
+      <h2 class="h2">The collection.</h2>
+      <p class="section-lede">Every tin is 1 oz. Take one for a quiet night in, or a few for the whole table.</p>
+    </div>
+    <div class="tin-grid" id="tin-grid"></div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section class="shop-section light" id="kits">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Kits</p>
+      <h2 class="h2">Caviar Louie Kits</h2>
+      <p class="section-lede">Pick three to five different tins. We add the bag, cooler and everything else for $40.</p>
+    </div>
+    <div class="kits-grid">
+      <div class="kit-photo reveal">
+        <img id="kit-image" src="images/kit-spread.webp" alt="Caviar Louie kit with waxed canvas bag, Torres Selecta chips and caviar tins" width="1080" height="1056" loading="lazy">
+      </div>
+      <div class="kit-card reveal reveal-d1">
+        <p class="kit-tag">The Kit</p>
+        <h3 id="kit-name">Caviar Louie Kit</h3>
+        <p class="kit-includes-label">Every kit includes</p>
+        <ul class="kit-includes" id="kit-includes"></ul>
+        <p class="kit-includes-label">Choose your tins</p>
+        <ul class="byo-options kit-options" id="kit-options" aria-label="Choose three to five different tins"></ul>
+        <div class="kit-buy">
+          <p class="kit-price" id="kit-price"></p>
+          <p class="kit-note" id="kit-note"></p>
+          <div class="kit-actions">
+            <button type="button" class="btn-primary" id="kit-add" disabled>Add Kit to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY AND PICKUP -->
+<section class="shop-section dark" id="delivery">
+  <div class="pearl-bg pearl-texture"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Delivery &amp; Pickup</p>
+      <h2 class="h2">Pickup or local delivery.</h2>
+    </div>
+    <div class="dp-grid reveal reveal-d1" id="dp-grid"></div>
+    <div class="dp-notes reveal reveal-d2">
+      <p class="italic-line" id="dp-timing"></p>
+      <p id="dp-daytime"></p>
+      <p id="dp-outside"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BAG DRAWER -->
+<div class="bag-overlay" id="bag-overlay"></div>
+<aside class="bag-drawer" id="bag-drawer" aria-hidden="true" aria-labelledby="bag-title" role="dialog" aria-modal="true">
+  <div class="bag-head">
+    <h2 id="bag-title">Your Bag</h2>
+    <button type="button" class="bag-close" id="bag-close" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="bag-body">
+    <div class="bag-empty" id="bag-empty">
+      <p>Your bag is empty.</p>
+      <p>Pick a tin, or build a kit, to get started.</p>
+    </div>
+    <ul class="bag-items" id="bag-items"></ul>
+  </div>
+  <div class="bag-foot" id="bag-foot" hidden>
+    <div class="bag-subtotal"><span>Subtotal</span><span id="bag-subtotal">$0</span></div>
+    <p class="bag-fine">Pickup or delivery is chosen at checkout.</p>
+    <a class="btn-primary" id="bag-checkout" aria-disabled="true">Checkout Opens Soon</a>
+    <p class="bag-soon" id="bag-soon">Online checkout is almost ready. Your bag is saved on this device.</p>
+    <button type="button" class="bag-clear" id="bag-clear">Clear bag</button>
+  </div>
+</aside>
+<div class="bag-toast" id="bag-toast" role="status" aria-live="polite"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-pearl pearl-texture"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="images/crest.png" alt="Caviar Louie - St. Louis Mobile Caviar Bar" class="site-logo">
+      <div class="descriptor">St. Louis Caviar Bar</div>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="mailto:hello@caviarlouie.com" class="footer-email">hello@caviarlouie.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <div class="footer-social">
+          <a href="https://instagram.com/caviarlouie" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://tiktok.com/@caviarlouie" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61590719794141" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/caviar-louie-6193ba418/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copy">© 2025 Caviar Louie. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/shop-config.js"></script>
+<script src="js/shop.js"></script>
+
+</body>
+</html>

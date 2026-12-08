@@ -6,8 +6,7 @@
 
   var CFG = window.CL_SHOP_CONFIG;
   var MAX_QTY = 20;      /* per line. Larger orders go through a message to the girls. */
-  var bag = [];          /* [{ key, type: 'tin'|'byo'|'kit', id, tins, qty }] */
-  var byoPicks = [];     /* ordered list of tin ids, length 0 to 3 */
+  var bag = [];          /* [{ key, type: 'tin'|'kit', id, tins, qty }] */
   var kitPicks = [];     /* different tin ids picked for the kit, 0 to CFG.kit.max */
 
   /* ---------- helpers ---------- */
@@ -40,8 +39,8 @@
     return null;
   }
   function hasPrice(p) { return !!p && p.price !== null && p.price !== undefined; }
-  function kitTotal(tins) { return byoPrice(tins) + CFG.kit.essentialsPrice; }
-  function byoPrice(tins) {
+  function kitTotal(tins) { return tinsPrice(tins) + CFG.kit.essentialsPrice; }
+  function tinsPrice(tins) {
     var total = 0;
     tins.forEach(function (id) { var t = tinById(id); if (t) total += t.price; });
     return total;
@@ -54,10 +53,6 @@
   }
   function validLine(l) {
     if (!l || typeof l !== 'object') return false;
-    if (l.type === 'byo') {
-      return Array.isArray(l.tins) && l.tins.length === CFG.byo.count &&
-        l.tins.every(function (id) { return !!tinById(id); });
-    }
     if (l.type === 'tin') return !!tinById(l.id);
     if (l.type === 'kit') {
       if (!Array.isArray(l.tins) || l.tins.length < CFG.kit.min || l.tins.length > CFG.kit.max) return false;
@@ -101,7 +96,6 @@
 
   /* ---------- bag math ---------- */
   function lineUnitPrice(line) {
-    if (line.type === 'byo') return byoPrice(line.tins);
     if (line.type === 'kit') return kitTotal(line.tins);
     var p = productById(line.id);
     return hasPrice(p) ? p.price : 0;
@@ -138,11 +132,6 @@
   function addTin(id, qty) {
     return addLine({ key: 'tin:' + id, type: 'tin', id: id, qty: qty || 1 });
   }
-  function addByo(tins) {
-    var sorted = tins.slice().sort();
-    return addLine({ key: 'byo:' + sorted.join('+'), type: 'byo', tins: sorted, qty: 1 });
-  }
-
   function addKit(tins) {
     var sorted = tins.slice().sort();
     return addLine({ key: 'kit:' + sorted.join('+'), type: 'kit', tins: sorted, qty: 1 });
@@ -188,50 +177,6 @@
         '</div>' +
       '</article>';
     }).join('');
-  }
-
-  /* ---------- render: Build Your Own ---------- */
-  function renderByoOptions() {
-    var list = $('#byo-options');
-    if (!list) return;
-    list.innerHTML = CFG.tins.map(function (t) {
-      return '<li class="byo-option">' +
-        '<img src="' + esc(t.image) + '" alt="" loading="lazy" width="64" height="64">' +
-        '<div><p class="byo-option-name">' + esc(t.name) + '</p>' +
-        '<p class="byo-option-meta">' + esc(t.size) + '<span class="sep">&middot;</span>' + esc(t.note) + '<span class="sep">&middot;</span>' + money(t.price) + '</p></div>' +
-        '<button type="button" class="byo-add" data-byo-add="' + esc(t.id) + '" aria-label="Add ' + esc(t.name) + ' to your three">Add</button>' +
-      '</li>';
-    }).join('');
-  }
-  function renderByo() {
-    var slots = $('#byo-slots');
-    if (!slots) return;
-    var html = '';
-    for (var i = 0; i < CFG.byo.count; i++) {
-      var id = byoPicks[i];
-      if (id) {
-        var t = tinById(id);
-        html += '<li class="byo-slot filled">' +
-          '<img src="' + esc(t.image) + '" alt="' + esc(t.name) + '">' +
-          '<span class="byo-slot-name">' + esc(t.name) + '</span>' +
-          '<span class="byo-slot-price">' + money(t.price) + '</span>' +
-          '<button type="button" class="byo-slot-remove" data-byo-remove="' + i + '" aria-label="Remove ' + esc(t.name) + '">&times;</button>' +
-        '</li>';
-      } else {
-        html += '<li class="byo-slot"><span class="byo-slot-num">' + (i + 1) + '</span><span class="byo-slot-name">Pick a tin</span></li>';
-      }
-    }
-    slots.innerHTML = html;
-
-    var total = byoPrice(byoPicks);
-    var left = CFG.byo.count - byoPicks.length;
-    $('#byo-total').textContent = money(total);
-    var prog = $('#byo-progress');
-    if (left > 0) prog.textContent = left === 1 ? 'Pick 1 more tin.' : 'Pick ' + left + ' more tins.';
-    else prog.textContent = 'Your three tins are set.';
-    var btn = $('#byo-add-bag');
-    btn.disabled = left !== 0;
-    $all('[data-byo-add]').forEach(function (b) { b.disabled = left === 0; });
   }
 
   /* ---------- render: kit builder ---------- */
@@ -292,7 +237,7 @@
   }
 
   /* ---------- render: bag ---------- */
-  function byoLabel(tins) {
+  function tinsLabel(tins) {
     var counts = {}, order = [];
     tins.forEach(function (id) { if (!counts[id]) { counts[id] = 0; order.push(id); } counts[id]++; });
     return order.map(function (id) {
@@ -306,13 +251,9 @@
     var html = '';
     bag.forEach(function (l) {
       var name, sub = '', img;
-      if (l.type === 'byo') {
-        name = 'Build Your Own, ' + CFG.byo.count + ' tins';
-        sub = byoLabel(l.tins);
-        img = tinById(l.tins[0]).image;
-      } else if (l.type === 'kit') {
+      if (l.type === 'kit') {
         name = CFG.kit.name + ', ' + l.tins.length + ' tins';
-        sub = byoLabel(l.tins) + ' plus kit essentials';
+        sub = tinsLabel(l.tins) + ' plus kit essentials';
         img = CFG.kit.image;
       } else {
         var p = productById(l.id);
@@ -367,7 +308,7 @@
 
   /* ---------- Shopify cart permalink ----------
      Builds https://shop.caviarlouie.com/cart/ID:QTY,ID:QTY[?discount=CODE]
-     BYO lines are expanded into their tins. */
+     Kit lines are expanded into their tins plus the essentials. */
   function checkoutState() {
     if (bag.length === 0) return { ok: false, url: null };
     var counts = {}, order = [], missing = false;
@@ -378,9 +319,9 @@
       counts[v] += qty;
     }
     bag.forEach(function (l) {
-      if (l.type === 'byo' || l.type === 'kit') {
+      if (l.type === 'kit') {
         l.tins.forEach(function (id) { var t = tinById(id); add(t ? t.variantId : null, l.qty); });
-        if (l.type === 'kit') add(CFG.kit.essentialsVariantId, l.qty);
+        add(CFG.kit.essentialsVariantId, l.qty);
       } else {
         var p = productById(l.id);
         add(p ? p.variantId : null, l.qty);
@@ -452,25 +393,6 @@
       return;
     }
 
-    if (t.hasAttribute('data-byo-add')) {
-      if (byoPicks.length < CFG.byo.count) { byoPicks.push(t.getAttribute('data-byo-add')); renderByo(); }
-      return;
-    }
-    if (t.hasAttribute('data-byo-remove')) {
-      byoPicks.splice(parseInt(t.getAttribute('data-byo-remove'), 10), 1);
-      renderByo();
-      return;
-    }
-    if (t.id === 'byo-add-bag') {
-      if (byoPicks.length === CFG.byo.count) {
-        var byoCapped = addByo(byoPicks);
-        byoPicks = [];
-        renderByo();
-        renderBag();
-        if (byoCapped) capToast(); else toast('Your Build Your Own was added to the bag.');
-      }
-      return;
-    }
     if (t.hasAttribute('data-kit-toggle')) {
       var kid = t.getAttribute('data-kit-toggle');
       var at = kitPicks.indexOf(kid);
@@ -554,8 +476,6 @@
   bag = loadBag();
   saveBag();
   renderTins();
-  renderByoOptions();
-  renderByo();
   renderKits();
   renderDelivery();
   renderBag();

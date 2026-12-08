@@ -715,3 +715,6 @@
     .reveal, .reveal-ready .reveal:not(.visible) { transition: none; opacity: 1; transform: none; }
     .bag-drawer, .bag-overlay, .bag-toast { transition: none; }
   }
+
+/* Adjacent same-tone sections get a hairline seam */
+#tins { border-top: 1px solid var(--cl-gold-border); }

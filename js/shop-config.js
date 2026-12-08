@@ -72,7 +72,6 @@ window.CL_SHOP_CONFIG = {
   ],
 
   /* Build Your Own: number of tins in one BYO set */
-  byo: { count: 3 },
 
   /* ---------- KITS ----------
      The customer picks 3 to 5 different tins. The kit essentials are added automatically.
@@ -107,7 +106,7 @@ window.CL_SHOP_CONFIG = {
       {
         label: 'Local delivery',
         price: 15,
-        areas: ['Chesterfield', 'Creve Coeur', 'Town and Country', 'Frontenac', 'Ladue', 'Huntleigh', 'Kirkwood', 'Webster Groves', 'Clayton', 'Richmond Heights', 'Central West End']
+        areas: ['Chesterfield', 'Ballwin', 'Creve Coeur', 'Town and Country', 'Frontenac', 'Ladue', 'Huntleigh', 'Kirkwood', 'Webster Groves', 'Clayton', 'Richmond Heights', 'Central West End']
       },
       {
         label: 'Extended delivery',

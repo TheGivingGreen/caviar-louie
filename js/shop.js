@@ -139,13 +139,20 @@
 
   /* ---------- toast ---------- */
   var toastTimer = null;
-  function toast(msg) {
+  function toast(msg, withView) {
     var el = $('#bag-toast');
     if (!el) return;
     el.textContent = msg;
+    if (withView) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-bag-open', '');
+      b.textContent = 'View bag';
+      el.appendChild(b);
+    }
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, withView ? 4200 : 2600);
   }
   function capToast() {
     toast('Up to ' + MAX_QTY + ' of each item per order. Message us for larger orders.');
@@ -288,6 +295,15 @@
     $all('[data-bag-open]').forEach(function (b) {
       b.setAttribute('aria-label', n === 0 ? 'Open bag' : 'Open bag, ' + n + ' item' + (n === 1 ? '' : 's'));
     });
+    var navBag = $('.nav-bag');
+    if (navBag) navBag.classList.toggle('has-items', n > 0);
+    var bar = $('#bag-bar');
+    if (bar) {
+      bar.hidden = n === 0;
+      $('#bag-bar-text').textContent = 'View bag (' + n + ')';
+      $('#bag-bar-total').textContent = money(subtotal());
+      document.body.classList.toggle('has-bag-bar', n > 0);
+    }
 
     var checkout = checkoutState();
     var btn = $('#bag-checkout');
@@ -388,7 +404,7 @@
       var qty = cardQty(t);
       var capped = addTin(id, qty);
       renderBag();
-      if (capped) capToast(); else toast(qty + ' x ' + tinById(id).name + ' added to your bag.');
+      if (capped) capToast(); else toast(qty + ' x ' + tinById(id).name + ' added to your bag.', true);
       var qEl = $('[data-qty]', t.closest('.tin-card')); if (qEl) qEl.textContent = '1';
       return;
     }
@@ -407,7 +423,7 @@
         kitPicks = [];
         renderKits();
         renderBag();
-        if (kitCapped) capToast(); else toast('Your kit was added to the bag.');
+        if (kitCapped) capToast(); else toast('Your kit was added to the bag.', true);
       }
       return;
     }

@@ -56,7 +56,7 @@ window.CL_SHOP_CONFIG = {
       price: 120,
       note: 'Nutty & cheesy',
       description: 'This medium-sized black pearl has a soft texture and is pleasantly nutty and briny, with a noticeably clean finish and tasting notes of parmesan cheese.',
-      image: 'images/tin-siberian-sturgeon.webp',
+      image: 'images/tin-siberian-sturgeon-v2.webp',
       variantId: '49112013373611'
     },
     {

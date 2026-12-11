@@ -26,7 +26,7 @@ window.CL_SHOP_CONFIG = {
       price: 204,
       note: 'Decadent & oceanic',
       description: 'These large, semi-soft golden pearls carry a luminous, honeyed tone. The flavor is rich and decadent with a brinier finish and deep savory depth.',
-      image: 'images/tin-golden-osetra.webp',
+      image: 'images/tin-golden-osetra-v2.webp',
       variantId: '49112007245995'
     },
     {

@@ -7,7 +7,7 @@ window.CL_SHOP_CONFIG = {
 
   /* Shopify store on the shop subdomain. Cart permalink:
      https://shop.caviarlouie.com/cart/VARIANTID:QTY,VARIANTID:QTY */
-  storeUrl: 'https://in0twz-we.myshopify.com',
+  storeUrl: 'https://shop.caviarlouie.com',
 
   /* Optional discount code. null = none. Example: 'WELCOME10' */
   discountCode: null,

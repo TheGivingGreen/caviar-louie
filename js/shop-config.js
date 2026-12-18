@@ -10,7 +10,7 @@ window.CL_SHOP_CONFIG = {
   storeUrl: 'https://shop.caviarlouie.com',
 
   /* Optional discount code. null = none. Example: 'WELCOME10' */
-  discountCode: null,
+  discountCode: 'WELCOME15',
 
   /* Go straight to checkout (false) or stop at the Shopify cart (true) */
   stopAtCart: false,

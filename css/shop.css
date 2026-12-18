@@ -402,8 +402,8 @@
   /* Shop hero (short version of the occasion page hero, no crest) */
   .shop-hero { padding: 132px 24px 56px; min-height: 0; }
   .shop-hero .page-hero-title { font-size: clamp(3rem, 6vw, 4.6rem); }
-  .shop-promo { display: inline-block; margin: 18px auto 0; padding: 8px 18px; border: 1px solid var(--cl-gold); border-radius: 999px; font-size: 0.95rem; letter-spacing: 0.02em; color: var(--cl-cream, #F5F0E4); }
-  .shop-promo strong { color: var(--cl-gold); letter-spacing: 0.12em; }
+  .shop-promo { display: inline-block; margin: 26px auto 14px; padding: 14px 30px; border: 2px solid var(--cl-gold); border-radius: 999px; background: rgba(201, 168, 76, 0.12); box-shadow: 0 0 28px rgba(201, 168, 76, 0.28); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; color: var(--cl-cream, #F5F0E4); }
+  .shop-promo strong { color: var(--cl-gold); font-weight: 800; font-size: 1.15em; letter-spacing: 0.14em; }
   .shop-hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
 
   /* Rings, centered behind hero text. Outermost ring is the one red element. */
